@@ -32,6 +32,9 @@ class Employee extends Model
     public function branch(){
         return $this->belongsTo(Branch::class, 'branch_id', 'branch_id');
     }
+    public function hod(){
+        return $this->hasMany(Department::class, 'head_of_department', 'employee_id');
+    }
     public function department(){
         return $this->belongsTo(Department::class, 'department_id', 'department_id');
     }

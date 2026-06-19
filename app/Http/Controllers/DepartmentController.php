@@ -104,6 +104,32 @@ class DepartmentController extends Controller
 
 
     }
+    //assign  head of department
+    public function assignHod(Request $request, $id){
+        $department = Department::where('department_id', $id)->first();
+
+        if(!$department){
+            return response()->json([
+                'status' => 'failed',
+                'message' => 'Department not found please try again'
+            ], 404);
+        }
+        $request->validate([
+            'hod'    => 'required|integer|exists:employees,employee_id'
+        ],
+        [
+            'hod.exists'  => 'Provided ID is not an employee'
+        ]);
+
+        Department::where('department_id',$department->department_id)->update([
+            'head_of_department'  => $request->hod
+        ]);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Saved successfully!'
+        ], 200);
+    }
 
     //delete existing department
     public function destroy($id){
@@ -136,21 +162,37 @@ class DepartmentController extends Controller
             'updated_by' => ['nullable', 'string']
         ]);
 
-        $query = Department::with(['creator', 'updator']);
+        $query = DB::table('departments')->leftJoin('employees', 'departments.head_of_department', '=', 
+                            'employees.employee_id')
+                            ->leftJoin('users as creators', 'departments.created_by', '=', 'creators.id')
+                            ->leftJoin('users as updators', 'departments.updated_by', '=', 'updators.id')
+                            ->where('departments.deleted_at', NULL)
+                            ->select(
+                                'departments.department_id as department_id',
+                                'departments.department_name as department_name',
+                                'departments.department_code as department_code',
+                                'employees.first_name as first_name',
+                                'employees.middle_name as middle_name',
+                                'employees.last_name as last_name',
+                                'departments.status as status',
+                                'departments.description as description',
+                                'creators.name as creator',
+                                'updators.name as updator'
+                            );
 
         //filter by deparment name
 
         if($request->filled('name')){
-            $query->where('deparment_name', 'like', '%' . $request->name . '%');
+            $query->where('departments.deparment_name', 'like', '%' . $request->name . '%');
         }
 
         //filter by department code
         if($request->filled('code')){
-            $query->where('deparment_code', 'like', '%' . $request->code . '%');
+            $query->where('departments.deparment_code', 'like', '%' . $request->code . '%');
         }
         //filter by department status active or inactive
 
-        if($request->status === 'active'){
+        if($request->status  === 'active'){
             $query->where('status', true);
         }
         if($request->status === 'inactive'){
@@ -160,28 +202,28 @@ class DepartmentController extends Controller
         //filter by department creator
 
         if($request->filled('created_by')){
-            $query->whereHas('creator', function ($q) use ($request){
-                $q->where('name', 'like', '%' . $request->created_by . '%');
-            });
+            $query->where('creators.name', 'like', '%' . $request->created_by . '%');
+            
         }
 
          //filter by department updator
 
         if($request->filled('updated_by')){
-            $query->whereHas('updator', function ($q) use ($request){
-                $q->where('name', 'like', '%' . $request->updated_by . '%');
-            });
+            $query->where('updators.name', 'like', '%' . $request->updated_by . '%');
+            
         }
-
         $departments = $query->get()->map(function ($details){
+                         $hod = $details->first_name . " " . $details->middle_name . " " . 
+                                $details->last_name;
                         return [
                             'Department ID' => $details->department_id,
                             'Deparment'  => $details->department_name,
                             'Department Code' => $details->department_code,
+                            'Head of department' => $hod ? : "NA",
                             'Description'   => $details->description ?:  'NA',
                             'Status'   => $details->status ? 'Active' : 'Inactive',
-                            'Created By' => $details->creator->name,
-                            'Updated By'  => $details->updator ? $details->updator->name : 'NA'
+                            'Created By' => $details->creator,
+                            'Updated By'  => $details->updator ? : 'NA'
                         ];
         });
 

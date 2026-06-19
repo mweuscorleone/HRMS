@@ -50,7 +50,7 @@ class User extends Authenticatable implements JWTSubject
       return $this->hasMany(Department::class, 'updated_by');
     }
     public function employee(){
-        return $this->hasMany(Employee::class, 'user_id');
+        return $this->hasOne(Employee::class, 'user_id');
 
     }
     public function employee_create(){

@@ -14,7 +14,7 @@ class Department extends Model
         'department_name',
         'department_code',
         'description',
-        // 'head_of_department',
+        'head_of_department',
         'status',
         'created_by',
         'updated_by'
@@ -27,7 +27,7 @@ class Department extends Model
         return $this->belongsTo(User::class, 'updated_by');
     }
     public function hod(){
-        return $this->belongsTo(Employee::class, 'head_of_department');
+        return $this->belongsTo(Employee::class, 'head_of_department', 'employee_id');
     }
     public function position(){
         return $this->hasMany(Position::class, 'department_id');

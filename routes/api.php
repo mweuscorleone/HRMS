@@ -10,6 +10,8 @@ use App\Http\Controllers\BranchController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\PositionController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\EmployeeBankAccountController;
+use App\Http\Controllers\EmployeeContactController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -26,6 +28,10 @@ Route::post('reset/password', [AuthController::class, 'passwordReset']);// endpo
 
 Route::middleware(['auth:api', 'role:admin'])->group(function (){
     //USER MANAGEMENT
+    Route::post('create/user', [UserController::class, 'store']);
+    Route::put('update/user/{id}', [UserController::class, 'update']);
+    Route::delete('delete/user/{id}', [UserController::class, 'destroy']);
+    Route::get('users/list', [UserController::class, 'index']);//USER MANAGEMENT
     Route::post('create/user', [UserController::class, 'store']);
     Route::put('update/user/{id}', [UserController::class, 'update']);
     Route::delete('delete/user/{id}', [UserController::class, 'destroy']);
@@ -60,6 +66,7 @@ Route::middleware(['auth:api', 'role:admin'])->group(function (){
     Route::delete('delete/department/{id}', [DepartmentController::class, 'destroy']);
     Route::get('departments/list', [DepartmentController::class, 'index']);
     Route::patch('change/department-status/{id}', [DepartmentController::class, 'changeStatus']);
+    Route::patch('assign-hod/{id}', [DepartmentController::class, 'assignHod']);
 
     //POSITION MANAGEMENT
     Route::post('create/position', [PositionController::class, 'store']);
@@ -75,4 +82,16 @@ Route::middleware(['auth:api', 'role:admin'])->group(function (){
     Route::get('employees/list', [EmployeeController::class, 'index']);
     Route::patch('assign-manager/{id}', [EmployeeController::class, 'assignManager']);
     Route::patch('change/employee-status/{id}', [EmployeeController::class, 'changeStatus']);
+
+    //EMPLOYEE BANK ACCOUNTS MANAGEMENT
+    Route::post('create/bank-account', [EmployeeBankAccountController::class, 'store']);
+    Route::put('update/bank-account/{id}', [EmployeeBankAccountController::class, 'update']);
+    Route::delete('delete/bank-account/{id}', [EmployeeBankAccountController::class, 'destroy']);
+    Route::get('bank-accounts/list', [EmployeeBankAccountController::class, 'index']);
+
+     //EMPLOYEE CONTACTS MANAGEMENT
+    Route::post('create/employee-contact', [EmployeeContactController::class, 'store']);
+    Route::put('update/employee-contact/{id}', [EmployeeContactController::class, 'update']);
+    Route::delete('delete/employee-contact/{id}', [EmployeeContactController::class, 'destroy']);
+    Route::get('employee-contacts/list', [EmployeeContactController::class, 'index']);
 });
