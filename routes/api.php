@@ -12,6 +12,9 @@ use App\Http\Controllers\PositionController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\EmployeeBankAccountController;
 use App\Http\Controllers\EmployeeContactController;
+use App\Http\Controllers\JobPositionController;
+use App\Http\Controllers\ApplicantController;
+use App\Http\Controllers\TrainingController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -94,4 +97,22 @@ Route::middleware(['auth:api', 'role:admin'])->group(function (){
     Route::put('update/employee-contact/{id}', [EmployeeContactController::class, 'update']);
     Route::delete('delete/employee-contact/{id}', [EmployeeContactController::class, 'destroy']);
     Route::get('employee-contacts/list', [EmployeeContactController::class, 'index']);
+
+    //JOB POSITION MANAGEMENT
+    Route::post('create/job-position', [JobPositionController::class, 'store']);
+    Route::put('update/job-position/{id}', [JobPositionController::class, 'update']);
+    Route::delete('delete/job-position/{id}', [JobPositionController::class, 'destroy']);
+    Route::get('job-positions/list', [JobPositionController::class, 'index']);
+
+    //JOB APPLICATION MANAGEMENT
+    Route::post('create/job-application', [ApplicantController::class, 'store']);
+    Route::put('update/job-application/{id}', [ApplicantController::class, 'update']);
+    Route::delete('delete/job-application/{id}', [ApplicantController::class, 'destroy']);
+    Route::get('job-applications/list', [ApplicantController::class, 'index']);
+
+     //TRAINING MANAGEMENT
+    Route::post('create/training', [TrainingController::class, 'store']);
+    Route::put('update/training/{id}', [TrainingController::class, 'update']);
+    Route::delete('delete/training/{id}', [TrainingController::class, 'destroy']);
+    Route::get('trainings/list', [TrainingController::class, 'index']);
 });

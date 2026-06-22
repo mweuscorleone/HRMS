@@ -33,6 +33,6 @@ class Department extends Model
         return $this->hasMany(Position::class, 'department_id');
     }
     public function jobPosition(){
-        return $this->hasMany(JobPosition::class, 'department_id');
+        return $this->hasMany(JobPosition::class, 'department_id', 'department_id');
     }
 }
