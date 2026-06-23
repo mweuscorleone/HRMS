@@ -75,7 +75,7 @@ class Employee extends Model
         return $this->hasMany(Interview::class, 'interviewer_id');
     }
     public function training(){
-        return $this->hasMany(EmployeeTraining::class);
+        return $this->hasMany(EmployeeTraining::class, 'employee_id', 'employee_id');
     }
     public function kpi(){
         return $this->hasMany(EmployeeKpi::class, 'employee_id');

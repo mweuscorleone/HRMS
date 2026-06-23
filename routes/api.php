@@ -15,6 +15,8 @@ use App\Http\Controllers\EmployeeContactController;
 use App\Http\Controllers\JobPositionController;
 use App\Http\Controllers\ApplicantController;
 use App\Http\Controllers\TrainingController;
+use App\Http\Controllers\EmployeeTrainingController;
+use App\Http\Controllers\KpiController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -115,4 +117,16 @@ Route::middleware(['auth:api', 'role:admin'])->group(function (){
     Route::put('update/training/{id}', [TrainingController::class, 'update']);
     Route::delete('delete/training/{id}', [TrainingController::class, 'destroy']);
     Route::get('trainings/list', [TrainingController::class, 'index']);
+
+    //EMPLOYEE TRAINING MANAGEMENT
+    Route::post('create/employee-training', [EmployeeTrainingController::class, 'store']);
+    Route::put('update/employee-training/{id}', [EmployeeTrainingController::class, 'update']);
+    Route::delete('delete/employee-training/{id}', [EmployeeTrainingController::class, 'destroy']);
+    Route::get('employee-trainings/list', [EmployeeTrainingController::class, 'index']);
+
+     //EMPLOYEE KPI MANAGEMENT
+    Route::post('create/kpi', [KpiController::class, 'store']);
+    Route::put('update/kpi/{id}', [KpiController::class, 'update']);
+    Route::delete('delete/kpi/{id}', [KpiController::class, 'destroy']);
+    Route::get('kpis/list', [KpiController::class, 'index']);
 });

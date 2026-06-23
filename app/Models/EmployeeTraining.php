@@ -11,7 +11,7 @@ class EmployeeTraining extends Model
     ];
 
     public function employee(){
-        return $this->belongsTo(Employee::class);
+        return $this->belongsTo(Employee::class, 'employee_id', 'employee_id');
     }
     public function training(){
         return $this->belongsTo(Training::class);
