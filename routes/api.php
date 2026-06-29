@@ -17,6 +17,8 @@ use App\Http\Controllers\ApplicantController;
 use App\Http\Controllers\TrainingController;
 use App\Http\Controllers\EmployeeTrainingController;
 use App\Http\Controllers\KpiController;
+use App\Http\Controllers\EmployeeKpiController;
+use App\Http\Controllers\PayrollPeriodController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -124,9 +126,20 @@ Route::middleware(['auth:api', 'role:admin'])->group(function (){
     Route::delete('delete/employee-training/{id}', [EmployeeTrainingController::class, 'destroy']);
     Route::get('employee-trainings/list', [EmployeeTrainingController::class, 'index']);
 
-     //EMPLOYEE KPI MANAGEMENT
+     //KPIS MANAGEMENT
     Route::post('create/kpi', [KpiController::class, 'store']);
     Route::put('update/kpi/{id}', [KpiController::class, 'update']);
     Route::delete('delete/kpi/{id}', [KpiController::class, 'destroy']);
     Route::get('kpis/list', [KpiController::class, 'index']);
+
+    //EMPLOYEE KPIS MANAGEMENT
+    Route::post('create/employee-kpi', [EmployeeKpiController::class, 'store']);
+    Route::delete('delete/employee-kpi/{id}', [EmployeeKpiController::class, 'destroy']);
+    Route::get('employee-kpis/list', [EmployeeKpiController::class, 'index']);
+
+     //PAYROLL PERIOD MANAGEMENT
+    Route::post('create/payroll-period', [PayrollPeriodController::class, 'store']);
+    Route::put('update/payroll-period/{id}', [PayrollPeriodController::class, 'update']);
+    Route::delete('delete/payroll-period/{id}', [PayrollPeriodController::class, 'destroy']);
+    Route::get('payroll-periods/list', [PayrollPeriodController::class, 'index']);
 });
